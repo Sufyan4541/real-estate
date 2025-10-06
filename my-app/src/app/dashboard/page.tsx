@@ -1,9 +1,9 @@
-
-
 "use client";
 
 import React, { useState } from "react";
 import axios from "axios";
+import SearchBox from "../components/SearchBox";
+import Map from "../components/Map";
 
 export default function DashboardPage() {
   const [formData, setFormData] = useState({
@@ -108,9 +108,22 @@ export default function DashboardPage() {
       if (formData.lotSize) payload.append("features.lotSize", formData.lotSize);
 
       // Location (GeoJSON format)
-      payload.append("location.type", "Point");
-      payload.append("location.coordinates[0]", formData.longitude);
-      payload.append("location.coordinates[1]", formData.latitude);
+      // payload.append("location.type", "Point");
+      // payload.append("location.coordinates[0]", formData.longitude);
+      // payload.append("location.coordinates[1]", formData.latitude);
+      
+      // SearchBox.tsx
+        interface SearchBoxProps {
+          onSelectLocation: (lat: number, lng: number, address: string) => void;
+        }
+
+        // Map.tsx
+        interface MapProps {
+          latitude: number;
+          longitude: number;
+          onLocationChange: (lat: number, lng: number) => void;
+        }
+
 
       // Amenities (convert comma-separated string to array)
       if (formData.amenities.trim()) {
@@ -476,7 +489,8 @@ export default function DashboardPage() {
               required
             />
           </div>
-        </div>
+        </div>          
+      
 
         {/* Amenities */}
         <div className="col-span-1 md:col-span-2">

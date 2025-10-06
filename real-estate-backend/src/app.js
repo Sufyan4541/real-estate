@@ -11,6 +11,8 @@ const chatRoutes = require('./routes/chat');
 const authRoutes = require('./routes/auth');
 const propertyRoutes = require('./routes/properties');
 const reviewRoutes = require('./routes/reviews');
+// Add this import
+const recommendationRoutes = require('./routes/recommendations');
 
 // Import middleware
 const { errorHandler, notFound } = require('./middleware/error');
@@ -90,6 +92,8 @@ console.log('Type of reviewRoutes:', typeof reviewRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/properties', propertyRoutes);
 app.use('/api/reviews', reviewRoutes);
+// Add this route (after other routes)
+app.use('/api/recommendations', recommendationRoutes);
 
 //adding chat routes
 app.use('/api/chat', chatRoutes);   

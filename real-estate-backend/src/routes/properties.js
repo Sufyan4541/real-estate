@@ -1,7 +1,5 @@
 const express = require('express');
 
-
-
 const {
   getProperties,
   getProperty,
@@ -10,7 +8,7 @@ const {
   deleteProperty,
   deletePropertyImage,
   getPropertiesNear,
-  getMyProperties
+  getMyProperties,
 } = require('../controllers/propertyController');
 
 const { protect, authorize, optionalAuth } = require('../middleware/auth');
